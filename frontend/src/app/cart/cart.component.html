@@ -1,0 +1,104 @@
+<div class="checkout-page">
+  <div class="checkout-container">
+    <header class="page-header">
+      <h1>Giỏ Hàng Của Bạn</h1>
+      <p class="subtitle" *ngIf="cartItems.length > 0">Bạn đang có {{ cartItems.length }} mặt hàng</p>
+    </header>
+
+    <div class="main-layout">
+      <section class="cart-items-column">
+        <div *ngIf="cartItems.length > 0; else emptyCart">
+          <div *ngFor="let item of cartItems" class="product-card">
+            <div class="product-img-box">
+              <img [src]="'http://localhost:3000/' + item.Image_Path" alt="{{ item.Name }}">
+            </div>
+            
+            <div class="product-info">
+              <span class="product-id">Mã: #{{ item.Id }}</span>
+              <h3 class="product-name">{{ item.Name }}</h3>
+              <p class="product-price">{{ item.Price | currency }}</p>
+            </div>
+
+            <div class="product-action">
+              <button class="btn-remove" (click)="removeFromCart(item.Id)" title="Xóa khỏi giỏ">
+                <i class="fas fa-trash-alt"></i> ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-footer">
+            <button class="btn-clear-all" (click)="clearCart()">
+              Làm trống giỏ hàng
+            </button>
+          </div>
+        </div>
+
+        <ng-template #emptyCart>
+          <div class="empty-state">
+            <div class="empty-icon">🛒</div>
+            <h2>Giỏ hàng trống</h2>
+            <p>Có vẻ như bạn chưa chọn được sản phẩm nào.</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <aside class="summary-column">
+        <div class="summary-sticky">
+          <div class="customer-card" *ngIf="!orderSuccess">
+            <h3>Thông tin giao hàng</h3>
+            
+            <div *ngIf="errorMessage" class="error-toast">
+              {{ errorMessage }}
+            </div>
+
+            <form (ngSubmit)="submitOrder()" class="modern-form">
+              <div class="input-field">
+                <label>Họ và tên</label>
+                <input type="text" [(ngModel)]="customer.name" name="name" placeholder="Nguyễn Văn A" required>
+              </div>
+
+              <div class="input-field">
+                <label>Email liên hệ</label>
+                <input type="email" [(ngModel)]="customer.email" name="email" placeholder="example@gmail.com" required>
+              </div>
+
+              <div class="input-field">
+                <label>Số điện thoại</label>
+                <input type="tel" [(ngModel)]="customer.phone" name="phone" placeholder="09xx..." required>
+              </div>
+
+              <div class="input-field">
+                <label>Địa chỉ nhận hàng</label>
+                <input type="text" [(ngModel)]="customer.address" name="address" placeholder="Số nhà, tên đường..." required>
+              </div>
+
+              <div class="input-field">
+                <label>Ghi chú đơn hàng</label>
+                <textarea [(ngModel)]="customer.inten" name="inten" rows="2" placeholder="Lưu ý cho shipper..."></textarea>
+              </div>
+
+              <div class="order-total-box">
+                <div class="total-line">
+                  <span>Tạm tính:</span>
+                  <span>{{ totalPrice | currency }}</span>
+                </div>
+                <div class="total-line grand-total">
+                  <span>Tổng cộng:</span>
+                  <span>{{ totalPrice | currency }}</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-checkout">XÁC NHẬN ĐẶT HÀNG</button>
+            </form>
+          </div>
+
+          <div *ngIf="orderSuccess" class="success-card">
+            <div class="check-icon">✓</div>
+            <h3>Đặt hàng thành công!</h3>
+            <p>Đơn hàng của bạn đã được tiếp nhận hệ thống.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

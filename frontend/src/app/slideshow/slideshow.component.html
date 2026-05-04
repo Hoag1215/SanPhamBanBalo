@@ -1,0 +1,32 @@
+<div class="modern-slider-viewport">
+  <div class="slider-wrapper">
+    <div class="slide-item" 
+         *ngFor="let slide of slidesData; let i = index" 
+         [ngClass]="{'is-active': i === slideIndex}">
+      
+      <div class="image-inner">
+        <img [src]="slide.src" [alt]="slide.alt">
+        <div class="glass-overlay"></div>
+      </div>
+
+      <div class="slide-content">
+        <span class="category-tag">HKBALO COLLECTION</span>
+        <h2 class="slide-title">{{slide.alt}}</h2>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav-arrow prev-btn" (click)="changeSlide(-1)" aria-label="Previous">
+    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+  </button>
+  
+  <button class="nav-arrow next-btn" (click)="changeSlide(1)" aria-label="Next">
+    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+  </button>
+
+  <div class="slider-dots">
+    <span *ngFor="let dot of slidesData; let d = index" 
+          [className]="d === slideIndex ? 'dot active' : 'dot'">
+    </span>
+  </div>
+</div>

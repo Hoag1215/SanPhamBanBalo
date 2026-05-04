@@ -1,0 +1,61 @@
+<div class="premium-detail-container" *ngIf="product && product.Name">
+  <div class="breadcrumb">
+    <a routerLink="/trangchu">Trang chủ</a> / <span>{{ getCategoryName(product.CatId) }}</span>
+  </div>
+
+  <div class="product-wrapper">
+    <div class="image-gallery">
+      <div class="main-image-card">
+        <img [src]="'http://localhost:3000/' + product.Image_Path" [alt]="product.Name">
+        <div class="zoom-indicator"><i class="fa fa-search-plus"></i></div>
+      </div>
+    </div>
+
+    <div class="info-content">
+      <div class="info-header">
+        <span class="category-tag">{{ getCategoryName(product.CatId) }}</span>
+        <h1 class="product-title">{{ product.Name }}</h1>
+        <div class="rating-row">
+          <div class="stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <span class="review-count">(128 đánh giá)</span>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <span class="current-price">{{ product.Price | currency:'VND':'symbol':'1.0-0' }}</span>
+        <span class="stock-status"><i class="fa fa-check-circle"></i> Còn hàng</span>
+      </div>
+
+      <div class="short-description">
+        <p>Sản phẩm Balo cao cấp được thiết kế tối ưu cho trải nghiệm người dùng, chất liệu bền bỉ và kiểu dáng thời thượng.</p>
+        <ul>
+          <li><i class="fa fa-check"></i> Chống nước tiêu chuẩn</li>
+          <li><i class="fa fa-check"></i> Ngăn chứa rộng rãi</li>
+          <li><i class="fa fa-check"></i> Bảo hành trọn đời khóa kéo</li>
+        </ul>
+      </div>
+
+      <div class="purchase-actions">
+        <button class="btn-add-cart" (click)="addToCart(product)">
+          <i class="fa fa-shopping-bag"></i> THÊM VÀO GIỎ HÀNG
+        </button>
+        <button class="btn-wishlist">
+          <i class="fa fa-heart-o"></i>
+        </button>
+      </div>
+
+      <div class="extra-benefits">
+        <div class="benefit-item">
+          <i class="fa fa-truck"></i>
+          <span>Giao hàng miễn phí toàn quốc</span>
+        </div>
+        <div class="benefit-item">
+          <i class="fa fa-refresh"></i>
+          <span>Đổi trả trong 7 ngày nếu có lỗi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

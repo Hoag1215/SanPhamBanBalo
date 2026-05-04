@@ -1,0 +1,37 @@
+<div class="login-page-wrapper">
+  <div class="split-container">
+    <div class="branding-side">
+      <div class="branding-content">
+        <h1 class="logo-text">HK<span>BALO</span></h1>
+        <p class="slogan">Hành trình mới bắt đầu từ đây.</p>
+      </div>
+      <div class="branding-overlay"></div>
+      <img src="https://images.unsplash.com/photo-1544816155-12df9643f363" alt="Background" class="bg-image">
+    </div>
+
+    <div class="form-side">
+      <form #loginForm="ngForm" (ngSubmit)="onLogin()" class="modern-login-form">
+        <div class="form-header">
+          <h2>Chào mừng trở lại</h2>
+          <p>Vui lòng đăng nhập để quản lý hệ thống</p>
+        </div>
+
+        <div class="input-group-v2">
+          <label><i class="fa fa-envelope-o"></i> Email quản trị</label>
+          <input [(ngModel)]="email" name="email" type="email" placeholder="admin@example.com" required class="glass-input"/>
+        </div>
+
+        <div class="input-group-v2">
+          <label><i class="fa fa-lock"></i> Mật khẩu</label>
+          <input [(ngModel)]="password" name="password" type="password" placeholder="••••••••" required class="glass-input"/>
+        </div>
+
+        <div class="action-area">
+          <button type="submit" class="btn-primary-v2">Đăng nhập ngay</button>
+          <div class="divider"><span>Hoặc</span></div>
+          <button type="button" routerLink="/admin/register" class="btn-outline-v2">Tạo tài khoản mới</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

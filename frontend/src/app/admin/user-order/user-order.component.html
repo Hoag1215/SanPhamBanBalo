@@ -1,0 +1,39 @@
+<div class="container">
+  <h1 class="text-center my-4">Danh Sách Đơn Hàng và Khách Hàng</h1>
+
+  <div *ngIf="orders.length > 0">
+    <div *ngFor="let order of orders" class="order-card">
+      <div class="order-header">
+        <h3>Khách Hàng: {{ order.user_name }} (ID: {{ order.user_id }})</h3>
+        <p><strong>Email:</strong> {{ order.user_email }}</p>
+        <p><strong>Số Điện Thoại:</strong> {{ order.user_phone }}</p>
+        <p><strong>Địa Chỉ:</strong> {{ order.user_address }}</p>
+        <button (click)="deleteUser(order.user_id)" class="btn btn-danger">Xóa Khách Hàng</button>
+      </div>
+
+      <div class="order-details">
+        <h4>Thông Tin Đơn Hàng (ID: {{ order.order_id }})</h4>
+        <p><strong>Tổng Tiền:</strong> {{ order.total_price | currency }}</p>
+
+        <table class="table table-bordered">
+          <thead class="thead-dark">
+            <tr>
+              <th>Tên Sản Phẩm</th>
+              <th>Giá</th>
+            </tr>
+          </thead>
+          <tbody>
+              
+              <td>{{ order.product_names }}</td> 
+              <td>{{ order.prices }}</td> <!-- Lấy giá tương ứng với sản phẩm -->
+           
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="orders.length === 0">
+    <p class="text-center">Không có đơn hàng nào được tìm thấy.</p>
+  </div>
+</div>

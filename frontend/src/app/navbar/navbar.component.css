@@ -1,0 +1,97 @@
+/* ===== FLEX ===== */
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* ===== TOOLBAR DARK LUXURY ===== */
+.mat-toolbar.mat-primary {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  padding: 0 28px;
+}
+
+/* ===== MENU TEXT ===== */
+mat-toolbar a,
+mat-toolbar button {
+  color: #e5e7eb !important;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  transition: all .25s ease;
+}
+
+/* ===== HOVER GLOW ===== */
+mat-toolbar a:hover,
+mat-toolbar button:hover,
+mat-toolbar .mat-menu-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(56,189,248,0.35);
+}
+
+/* ===== CLICK EFFECT ===== */
+mat-toolbar a:active,
+mat-toolbar button:active {
+  transform: scale(0.95);
+}
+
+/* ===== CART BUTTON NEON ===== */
+.cart-button {
+  position: relative;
+  background: transparent;
+  color: #38bdf8;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 2px solid #38bdf8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .3s ease;
+}
+
+/* ===== CART HOVER NEON ===== */
+.cart-button:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow:
+    0 0 10px #38bdf8,
+    0 0 20px #38bdf8,
+    0 0 40px rgba(56,189,248,0.5);
+  transform: translateY(-2px);
+}
+
+/* ===== CART CLICK ===== */
+.cart-button:active {
+  transform: scale(0.92);
+}
+
+/* ===== BADGE ===== */
+.cart-button .cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #f43f5e;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(244,63,94,0.8);
+  border: 2px solid #0f172a;
+}
+
+/* ===== SMOOTH MENU ITEM ===== */
+.mat-menu-item {
+  transition: all .2s ease;
+}

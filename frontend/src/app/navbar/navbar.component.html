@@ -1,0 +1,51 @@
+<mat-toolbar color="primary"> 
+    
+    <p routerLink="/trangchu">
+      <img src="../../assets/img/logo/HP.jpg" alt="Logo" style="width: 100px; height: 70px; border-radius: 5px;">
+    </p>
+
+    <a mat-button routerLink="/trangchu">
+      <mat-icon>home</mat-icon>Trang chủ
+    </a>
+    <a mat-button routerLink="/balothietkerieng">
+      Balo thiết kế riêng
+    </a>
+    
+    <!-- DANH MỤC BALO -->
+    <button mat-button [matMenuTriggerFor]="menubalo">
+      Balo theo nhu cầu <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #menubalo="matMenu">
+      <button mat-menu-item routerLink="/balo/balolaptop">Balo laptop</button>
+      <button mat-menu-item routerLink="/balo/balodulich">Balo du lịch</button>
+      <button mat-menu-item routerLink="/balo/balodihoc">Balo đi học</button>
+      <button mat-menu-item routerLink="/balo/balochongnuoc">Balo chống nước</button>
+      <button mat-menu-item routerLink="/balo/balothoitrang">Balo thời trang</button>
+    </mat-menu>
+
+    <!-- BỘ SƯU TẬP -->
+    <button mat-button [matMenuTriggerFor]="menubst">
+      Bộ sưu tập <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #menubst="matMenu">
+      <button mat-menu-item routerLink="/bst/balocaocap">Balo cao cấp</button>
+      <button mat-menu-item routerLink="/bst/balobanchay">Balo bán chạy</button>
+      <button mat-menu-item routerLink="/bst/balomoive">Balo mới về</button>
+    </mat-menu>
+
+    <a mat-button routerLink="/lienhe">Hỗ trợ khách hàng</a>
+
+    <div class="spacer"></div>
+
+    <button class="cart-button" routerLink="/cart">
+      🛒 Giỏ hàng
+      <span *ngIf="cartItemsCount > 0" class="cart-count">{{ cartItemsCount }}</span>
+    </button>
+    &nbsp;
+
+    <button class="cart-button" routerLink="admin/login">
+      Tài khoản
+    </button>
+    &nbsp;
+
+</mat-toolbar>

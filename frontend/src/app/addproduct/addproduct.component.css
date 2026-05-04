@@ -1,0 +1,129 @@
+.add-product-form {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 5px;
+  }
+  
+  .add-product-form h2 {
+    text-align: center;
+  }
+  
+  .add-product-form div {
+    margin-bottom: 15px;
+  }
+  
+  .add-product-form label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .add-product-form input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  
+  .add-product-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  /* Tạo kiểu cho form với phong cách mạnh mẽ, thể thao */
+.add-product-form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #2d2d2d;  /* Màu nền đen mạnh mẽ */
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  font-family: 'Roboto', sans-serif;
+}
+
+.add-product-form h2 {
+  text-align: center;
+  color: #ffcc00;  /* Màu vàng đặc trưng của bóng đá */
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* Kiểu cho label */
+.add-product-form label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+/* Kiểu cho select */
+.add-product-form select {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 2px solid #ffcc00;  /* Viền vàng để nổi bật */
+  border-radius: 5px;
+  background-color: #333;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Hiệu ứng hover và focus */
+.add-product-form select:hover,
+.add-product-form select:focus {
+  border-color: #ff4500;  /* Đổi viền thành cam khi hover */
+  background-color: #444;
+  outline: none;
+}
+
+/* Kiểu cho option bên trong select */
+.add-product-form select option {
+  padding: 12px;
+  background-color: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+/* Hiệu ứng khi hover lên option */
+.add-product-form select option:hover {
+  background-color: #ff4500;  /* Hiệu ứng cam khi hover lên option */
+}
+
+/* Kiểu cho button submit */
+.add-product-form button {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  background-color: #ffcc00;  /* Màu vàng bóng đá */
+  color: #2d2d2d;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.add-product-form button:hover {
+  background-color: #ff4500;  /* Nút chuyển sang màu cam khi hover */
+}
+
+.add-product-form button:focus {
+  outline: none;
+}
+.form-control{
+  color: #ffffff;
+}

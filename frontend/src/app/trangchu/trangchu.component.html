@@ -1,0 +1,102 @@
+<main class="luxury-homepage">
+  <section class="hero-wrapper">
+    <app-slideshow></app-slideshow>
+    <div class="scroll-indicator">
+      <span></span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <div class="container-fluid">
+    <!-- SERVICE -->
+    <div class="service-bar">
+      <div class="service-item">
+        <span class="icon">01</span>
+        <div class="text">
+          <p class="title">Bảo hành trọn đời</p>
+          <p class="sub">Cam kết chất lượng</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="icon">02</span>
+        <div class="text">
+          <p class="title">Giao nhanh 24h</p>
+          <p class="sub">Nội thành hỏa tốc</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="icon">03</span>
+        <div class="text">
+          <p class="title">Đổi trả 7 ngày</p>
+          <p class="sub">Thủ tục đơn giản</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DANH MỤC BALO (UPDATED) -->
+<section class="category-modern">
+  <div class="section-header">
+    <h2 class="title-serif">Danh Mục Balo</h2>
+  </div>
+
+  <div class="category-scroll">
+    <div class="category-card" *ngFor="let product of products">
+      
+      <div class="category-img">
+        <img [src]="'http://localhost:3000/' + product.Image_Path" [alt]="product.Name">
+      </div>
+
+      <div class="category-info">
+        <span class="cat-label">Balo Premium</span>
+        <h3 class="cat-name">Laptop & Travel</h3>
+        <a class="shop-link">Khám phá →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- PRODUCT -->
+    <section class="product-section">
+      <div class="section-header">
+        <h2 class="title-serif">Sản Phẩm Mới Nhất</h2>
+      </div>
+
+      <div class="product-masonry">
+        <div class="product-item" *ngFor="let product of products">
+          <div class="img-container">
+            <img [src]="'http://localhost:3000/' + product.Image_Path" [alt]="product.Name">
+            
+            <div class="product-actions">
+              <button class="btn-quickview" [routerLink]="['/detailproduct', product.Id]">
+                <i class="fa fa-eye"></i> Xem chi tiết
+              </button>
+              <button class="btn-add-cart" (click)="addToCart(product)">
+                <i class="fa fa-shopping-bag"></i> Thêm vào giỏ
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-meta">
+            <h4 class="name">{{ product.Name }}</h4>
+            <p class="price">{{ product.Price | currency:'VND':'symbol':'1.0-0' }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="journal-section">
+      <div class="journal-grid">
+        <div class="journal-main">
+          <div class="label">Tạp chí Lifestyle</div>
+          <h2 class="title-serif">Cách bảo quản balo <br> luôn như mới</h2>
+          <a href="https://lug.vn/mach-ban-cach-su-dung-va-bao-quan-balo-da-dung-cach" target="_blank" class="btn-outline">Đọc bài viết</a>
+        </div>
+        <div class="journal-image">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

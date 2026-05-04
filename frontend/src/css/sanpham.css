@@ -1,0 +1,334 @@
+*{
+    box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Arial;
+      padding: 0px;
+      background: #f1f1f1;
+      background-image: url(../assets/img/backgroud/bgr1.jpg);
+    }
+    
+    .navbar {
+      overflow: hidden;
+      padding-left: 0.5rem;
+      background-image: url(../assets/img/backgroud/bgr1.jpg);
+    }
+    
+    .navbar a {
+      float: left;
+      font-size: 16px;
+      color: rgb(0, 0, 0);
+      text-align: center;
+      padding: 14px 0px;
+      margin: 0px 5px;
+      text-decoration: none;
+    }
+    
+    .navbar a1 {
+        float: left;
+        font-size: 16px;
+        color: rgb(0, 0, 0);
+        
+        text-decoration: none;
+      }
+    
+      .navbar a2 {
+        padding-right: 0%;
+        padding-left: 2%;
+        float: left;
+        font-size: 16px;
+        color: rgb(0, 0, 0);
+        text-align: center;
+        text-decoration: none;
+      }
+    
+    .dropdown {
+      margin: 0px 5px;
+      float: left;
+      overflow: hidden;
+    }
+    
+    .dropdown .dropbtn {
+      font-size: 16px;  
+      border: none;
+      outline: none;
+      color: rgb(0, 0, 0);
+      padding: 14px 16px;
+      background-color: inherit;
+      font-family: inherit;
+      margin: 0;
+    }
+    
+    .navbar a:hover, .dropdown:hover .dropbtn {
+        border: 1px solid #000000;
+      background-color: rgba(13,110,253,.25);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: fixed;
+      background-color: rgb(215, 215, 215);
+      width: 15%;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    
+    .dropdown-content a {
+      float: none;
+      color: rgb(0, 0, 0);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+      margin:0px;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: #ddd;
+    }
+    
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    
+    .d-flex {
+        padding: 10px; ;
+      float: right;
+    }
+  
+    .sticky-navbar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      font-size: 20px;
+      z-index: 1;
+    }
+  
+    .section-brands {
+        margin-bottom: 24px; }
+    
+    .container-fluid {
+          max-width: 1220px;
+          margin: 0% 10%;
+          padding: 0 10px;
+      }
+      
+    .section .wrapper-content {
+        background: #fff;
+        border-radius: 4px; }  
+    
+        .section-heading {
+          padding: 12px 24px;
+          position: relative;
+          display: flex;
+          display: -ms-flex;
+          display: -webkit-flex;
+          flex-wrap: wrap;
+          -ms-flex-wrap: wrap;
+          -webkit-flex-wrap: wrap;
+          justify-content: space-between;
+          -ms-justify-content: space-between;
+          -webkit-justify-content: space-between;
+          align-items: center;
+          -ms-align-items: center; }
+    
+          .section-heading .hTitle {
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 36px;
+            color: var(--titlecolor);
+            margin-bottom: 0;
+            white-space: initial;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            display: -webkit-box; }
+    
+            svg {
+              overflow: hidden;
+              vertical-align: middle
+          }
+    
+    .section-heading .box-link {
+      margin-left: 20px; }
+    
+      .section-heading .box-link a {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 22px;
+        color: #1982F9; }
+    
+    .section-brands .section-content {
+      border-top: 1px solid #ececec; }
+    
+      .section-brands .brand-list {
+        display: flex;
+        flex-wrap: wrap; }
+    
+    .section-brands .brand-list .item-brand {
+      width: calc(100% / 8);
+      padding: 0 18px;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center; }
+    
+      .section-brands .brand-list .item-brand .item-img {
+        position: relative;
+        height: 0;
+        display: block;
+        width: 100%;
+        padding-bottom: 90%; }
+    
+    .section-brands .brand-list .item-brand .item-img img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain; }
+    
+      .section-heading .hTitle a1 {
+        color: white;
+        text-decoration: none; }
+    
+    .section-heading .box-link a1 {
+      color: white;
+          }
+  
+  .row {
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0% 10%;
+  background-color: rgb(0 0 0 / 28%);
+  }
+  .row img {
+  height: 20%;
+  }
+  .rowtrang {
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0% 10%;
+  background-color: white;
+  }
+  
+  .tieude a {
+  text-decoration: none ;
+  }
+  
+  .chinhtieude {
+  color: gray
+  }
+  
+  .hinh img {
+  border-radius: 10px;
+  }
+  
+  .leftcolumn {
+  padding-top: 10px;
+  padding-left: 5px;
+  float: left;
+  width: 25%;
+  }
+  .centercolumn {
+  padding-top: 10px;
+  padding-right: 5px;
+  float: left;
+  width: 25%; 
+  }
+  .centercolumn {
+  padding-top: 10px;
+  padding-right: 5px;
+  float: left;
+  width: 25%; 
+  }
+  
+  .rightcolumn {
+  padding-top: 10px;
+  padding-right: 5px;
+  float: right;
+  width: 25%;
+  }
+  
+  .card {
+  margin: 10px;
+  padding: 10px;
+  }
+  
+  .card h5{
+  color: red;
+  }
+  
+  
+  .muahang {
+  padding-top: 5%;
+  padding-bottom: 3%;
+  padding-left: 0% ;
+  padding-right:  0%;
+  text-align: center;
+  font-size: large;
+  }
+  
+  .daban {
+  border-radius: 8px;
+  margin-left: 5%;
+  margin-right: 5%;
+  background-color: #FF8D9B;
+  text-align: left;
+  font-size: large;
+  }
+  
+  .button {
+  padding: 5% 35%;
+  border-radius: 8px;
+  border: 2px solid white;
+  font-size: 70%;
+  text-decoration: none;
+  background-color: red;
+  color: white;
+  text-align: center;
+  }
+  
+  .buttonban {
+  padding-top: 3%;
+  padding-bottom: 3%;
+  padding-left: 3%;
+  padding-right: 70px; 
+  border-radius: 8px;
+  font-size: 70%;
+  text-decoration: none;
+  background-color: red;
+  color: white;
+  text-align: left;
+  }
+  
+  .button:hover {
+  color: white;
+  }
+  
+  .buttonban:hover {
+  color: white;
+  }
+  
+  h4 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  }
+  
+  h4:hover { 
+  overflow: visible;
+  white-space: pre-line;
+  width: 100%;
+  }
+  
+  .leftcolumn .card img {
+    width: 100%; /* Chiều rộng hình ảnh sẽ chiếm toàn bộ phần chứa */
+    height: 250px; /* Đặt chiều cao hình ảnh cố định */
+    object-fit: cover; /* Giúp hình ảnh tự động cắt phần thừa để phù hợp với kích thước */
+  }
+  

@@ -1,0 +1,32 @@
+<br>
+
+<div class="add-product-form">
+    <h2>Thêm Sản Phẩm</h2>
+    <form (ngSubmit)="onSubmit()" #productForm="ngForm" enctype="multipart/form-data">
+      
+      <div>
+        <label for="catId">Danh mục Balo:</label>
+        <select id="catId" [(ngModel)]="product.CatId" name="CatId" required>
+          <option *ngFor="let category of categories" [value]="category.Id">
+            {{category.Name}}
+          </option>
+        </select>
+      </div>
+      <div>
+        <label for="name">Tên Sản Phẩm:</label>
+        <input type="text" id="name" [(ngModel)]="product.Name" name="Name" required />
+      </div>
+      <div>
+        <label for="price">Giá:</label>
+        <input type="number" id="price" [(ngModel)]="product.Price" name="Price" required />
+      </div>
+      <div class="form-group">
+        <label for="Image_Path">Hình Ảnh Sản Phẩm</label>
+        <input type="file" name="Image_Path" class="form-control" (change)="onFileChange($event)" required>
+      </div>
+      
+      <button type="submit">Thêm</button>
+    </form>
+</div>
+
+<br>

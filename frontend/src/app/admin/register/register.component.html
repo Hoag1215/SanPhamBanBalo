@@ -1,0 +1,57 @@
+<div class="page-wrapper">
+  <div class="auth-card">
+    <div class="auth-visual">
+      <div class="visual-overlay"></div>
+      <div class="visual-content">
+        <h1 class="brand-logo">HKBALO</h1>
+        <p class="brand-slogan">Gia nhập cộng đồng đam mê xê dịch và phong cách ngay hôm nay.</p>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Tạo tài khoản mới</h2>
+          <p>Điền thông tin bên dưới để bắt đầu</p>
+        </div>
+
+        <form (submit)="onRegister()" class="modern-form">
+          <div class="input-group">
+            <label for="name">Tên của bạn</label>
+            <div class="input-wrapper">
+              <i class="fa fa-user"></i>
+              <input [(ngModel)]="name" name="name" type="text" id="name" placeholder="Nhập họ và tên" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Địa chỉ Email</label>
+            <div class="input-wrapper">
+              <i class="fa fa-envelope"></i>
+              <input [(ngModel)]="email" name="email" type="email" id="email" placeholder="example@mail.com" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Mật khẩu</label>
+            <div class="input-wrapper">
+              <i class="fa fa-lock"></i>
+              <input [(ngModel)]="password" name="password" type="password" id="password" placeholder="••••••••" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-register-submit">
+            <span>ĐĂNG KÝ NGAY</span>
+            <i class="fa fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <p>Bạn đã có tài khoản? <a routerLink="/admin/login">Đăng nhập tại đây</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+  

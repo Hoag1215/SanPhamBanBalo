@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:host {
+  --black: #000000;
+  --white: #ffffff;
+  --light-gray: #f8f8f8;
+  --text-gray: #666666;
+  --serif-font: 'Playfair Display', serif;
+  --sans-font: 'Plus Jakarta Sans', sans-serif;
+}
+
+.luxury-homepage {
+  background-color: var(--white);
+  font-family: var(--sans-font);
+  color: var(--black);
+}
+
+.container-fluid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Section Headers */
+.section-header {
+  margin: 100px 0 50px;
+  text-align: center;
+}
+
+.title-serif {
+  font-family: var(--serif-font);
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Service Bar */
+.service-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 60px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.service-item .icon {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 0.3;
+}
+
+.service-item .title {
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Product Masonry */
+.product-masonry {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.product-item {
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.img-container {
+  position: relative;
+  background: var(--light-gray);
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.product-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Hover Actions */
+.product-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+}
+
+.product-item:hover .product-actions {
+  transform: translateY(0);
+}
+
+.btn-quickview, .btn-add-cart {
+  border: 1px solid var(--black);
+  background: var(--white);
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-add-cart {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-quickview:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Journal Section */
+.journal-section {
+  margin: 150px 0;
+  background: var(--light-gray);
+  padding: 80px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.journal-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.btn-outline {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 40px;
+  border: 1px solid var(--black);
+  text-decoration: none;
+  color: var(--black);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+/* ===== CATEGORY MODERN (NEW) ===== */
+
+.category-modern {
+  margin: 100px 0;
+}
+
+/* Scroll ngang */
+.category-scroll {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Ẩn scrollbar cho đẹp */
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card */
+.category-card {
+  min-width: 280px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+/* Hover */
+.category-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Image */
+.category-img {
+  height: 200px;
+  overflow: hidden;
+}
+
+.category-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.category-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Info */
+.category-info {
+  padding: 20px;
+}
+
+.category-info .cat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.category-info .cat-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.category-info .shop-link {
+  font-size: 14px;
+  color: black;
+  text-decoration: none;
+  border-bottom: 1px solid black;
+  padding-bottom: 2px;
+  transition: 0.3s;
+}
+
+.category-card:hover .shop-link {
+  letter-spacing: 1px;
+}

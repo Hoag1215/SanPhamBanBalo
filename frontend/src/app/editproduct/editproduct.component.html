@@ -1,0 +1,41 @@
+<div class="edit-page-container">
+  <div class="edit-card">
+    <h2 class="title">Cập Nhật Sản Phẩm</h2>
+    <p class="subtitle">Chỉnh sửa thông tin chi tiết balo của bạn</p>
+
+    <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+      
+      <div class="form-group">
+        <label>Tên sản phẩm</label>
+        <input [(ngModel)]="product.Name" name="Name" required placeholder="Nhập tên sản phẩm...">
+      </div>
+
+      <div class="form-group">
+        <label>Giá sản phẩm (VNĐ)</label>
+        <input [(ngModel)]="product.Price" name="Price" type="number" required placeholder="0">
+      </div>
+
+      <div class="form-group">
+        <label>Danh mục</label>
+        <select [(ngModel)]="product.CatId" name="CatId" required>
+          <option value="1">Balo Thiết Kế Riêng</option>
+          <option value="2">Balo Laptop</option>
+          <option value="3">Balo Du lịch</option>
+          <option value="4">Balo Đi Học</option>
+          <option value="5">Balo Chống nước</option>
+          <option value="6">Balo Thời trang</option>
+          <option value="7">Balo Cao Cấp</option>
+        </select>
+      </div>
+
+      <div class="form-group image-section" *ngIf="product.Image_Path">
+        <label>Hình Ảnh Hiện Tại</label>
+        <img [src]="'http://localhost:3000/' + product.Image_Path" alt="{{ product.Name }}" class="preview-img">
+        <label class="file-label">Thay đổi hình ảnh mới:</label>
+        <input type="file" name="Image_Path" class="form-control" (change)="onFileChange($event)">
+      </div>
+
+      <button type="submit" class="btn-submit">Lưu Thay Đổi</button>
+    </form>
+  </div>
+</div>

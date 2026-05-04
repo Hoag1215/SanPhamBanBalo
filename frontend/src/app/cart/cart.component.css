@@ -1,0 +1,372 @@
+:host {
+  /* Bảng màu rực rỡ và độ tương phản cao */
+  --primary: #FF3366; /* Hồng đỏ rực rỡ */
+  --secondary: #00E5FF; /* Xanh cyan tươi */
+  --accent: #FFD600; /* Vàng chanh */
+  --bg: #0A0F1E; /* Xanh đen sâu */
+  --card-bg: #141C31; /* Xanh đen nhạt */
+  --text: #FFFFFF;
+  --text-muted: #8B9BB4;
+  --success: #00E676;
+}
+
+/* Toàn bộ trang với nền Gradient động chìm */
+.checkout-page {
+  background: var(--bg);
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(255, 51, 102, 0.15) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(0, 229, 255, 0.1) 0px, transparent 50%);
+  min-height: 100vh;
+  padding: 60px 20px;
+  font-family: 'Montserrat', sans-serif; /* Font đậm đà hơn */
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.checkout-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Tiêu đề trang sinh động */
+.page-header {
+  margin-bottom: 50px;
+  text-align: center;
+  position: relative;
+}
+
+.page-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 10px rgba(255, 51, 102, 0.3); }
+  100% { text-shadow: 0 0 25px rgba(0, 229, 255, 0.5); }
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* Layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* CỘT SẢN PHẨM: Thẻ Card 3D nhẹ khi hover */
+.product-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 2px solid transparent;
+  transition: 
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) rotateX(2deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+/* Hiệu ứng tia sét quét qua khi hover */
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(30deg);
+  transition: left 0.6s ease;
+}
+
+.product-card:hover::after {
+  left: 120%;
+}
+
+.product-img-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.product-img-box img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-box img {
+  transform: scale(1.15);
+}
+
+.product-info {
+  flex: 1;
+  padding: 0 30px;
+}
+
+.product-id {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.product-name {
+  margin: 8px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.product-price {
+  color: var(--secondary);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* Nút xóa sinh động */
+.btn-remove {
+  background: rgba(255, 51, 102, 0.1);
+  color: var(--primary);
+  border: 2px solid transparent;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-remove:hover {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 51, 102, 0.6);
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* Nút làm trống giỏ hàng */
+.cart-footer {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.btn-clear-all {
+  background: transparent;
+  border: 2px solid var(--text-muted);
+  color: var(--text-muted);
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-clear-all:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* CỘT PHẢI: Bảng thanh toán */
+.summary-sticky {
+  position: sticky;
+  top: 40px;
+}
+
+.customer-card {
+  background: var(--card-bg);
+  padding: 35px;
+  border-radius: 24px;
+  border: 2px solid #1e293b;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.customer-card h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+/* Form inputs: Hiện đại và sinh động */
+.modern-form .input-field {
+  margin-bottom: 20px;
+}
+
+.modern-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.modern-form input, 
+.modern-form textarea {
+  width: 100%;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text);
+  box-sizing: border-box;
+  transition: all 0.3s;
+}
+
+.modern-form input:focus, 
+.modern-form textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  background: rgba(0, 229, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+/* Khi input được focus, label đổi màu */
+.modern-form .input-field:focus-within label {
+  color: var(--secondary);
+}
+
+/* Bảng tính tiền sinh động */
+.order-total-box {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 25px;
+  border-radius: 15px;
+  margin: 25px 0;
+  border: 1px dashed #334155;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.grand-total {
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(255, 214, 0, 0.5);
+}
+
+/* Nút thanh toán: Hiệu ứng nhịp tim */
+.btn-checkout {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), #D32F2F);
+  color: white;
+  padding: 20px;
+  border: none;
+  border-radius: 15px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 51, 102, 0.4);
+  transition: all 0.3s;
+  animation: pulseButton 2s infinite;
+}
+
+.btn-checkout:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(255, 51, 102, 0.6);
+  animation: none; /* Tắt pulse khi hover */
+}
+
+@keyframes pulseButton {
+  0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 51, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+}
+
+/* Các trạng thái trống và thành công */
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 3px dashed #334155;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.success-card {
+  text-align: center;
+  background: rgba(0, 230, 118, 0.1);
+  padding: 40px;
+  border-radius: 24px;
+  border: 2px solid var(--success);
+  box-shadow: 0 20px 40px rgba(0, 230, 118, 0.2);
+}
+
+.check-icon {
+  font-size: 5rem;
+  color: var(--success);
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .main-layout { grid-template-columns: 1fr; gap: 30px;}
+  .summary-column { order: -1; }
+  .page-header h1 { font-size: 2.5rem; }
+}

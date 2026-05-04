@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="../../css/bootstrap.min.css" rel="stylesheet">  
+    <link rel="stylesheet" href="../../css/trangchu.css">
+    <link rel="stylesheet" href="../../css/sanpham.css">
+    <link rel="stylesheet" href="../../css/footer.css">
+</head>
+<body> 
+   <br>
+
+    <div class="rowtrang">
+
+      <!-- Breadcrumb -->
+      <div class="tieude">
+        <a routerLink="/trangchu"> 
+          <i class="fa fa-home"></i> Trang Chủ 
+        </a> / Bộ Sưu Tập Balo
+      </div>
+
+      <br>
+
+      <!-- Banner -->
+      <div class="hinh">
+        <img src="../../assets/img/banchay/banner.jpg" width="100%">
+      </div>
+    </div>
+
+    <br>
+
+    <!-- ===== DANH MỤC BALO ===== -->
+    <section class="section section-brands">
+      <div class="container-fluid">
+        <div class="wrapper-content">
+          <div class="section-heading">	
+            <div class="box-header">
+              <h2 class="hTitle">
+                <i class="fa fa-star" style="color:#f59e0b;"></i>
+                 Danh Mục Balo
+              </h2>
+            </div>
+          </div>
+
+          <div class="section-content">
+            <div class="brand-list">
+
+              <div class="item-brand">
+                <a routerLink="/balo/thoitrang" class="item-img">
+                  <img src="../../assets/img/trangchu/balothoitrang.jpg" alt="Balo thời trang">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/dulich" class="item-img">
+                  <img src="../../assets/img/trangchu/balodulich.jpg" alt="Balo du lịch">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/congso" class="item-img">
+                  <img src="../../assets/img/trangchu/balocongso.jpg" alt="Balo công sở">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/hocsinh" class="item-img">
+                  <img src="../../assets/img/trangchu/balodihoc.jpg" alt="Balo học sinh">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/laptop" class="item-img">
+                  <img src="../../assets/img/trangchu/balolaptop.jpg" alt="Balo laptop">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/sport" class="item-img">
+                  <img src="../../assets/img/trangchu/balothethao.jpg" alt="Balo thể thao">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/premium" class="item-img">
+                  <img src="../../assets/img/trangchu/balocaocap.jpg" alt="Balo cao cấp">
+                </a>
+              </div>
+
+              <div class="item-brand">
+                <a routerLink="/balo/sale" class="item-img">
+                  <img src="../../assets/img/trangchu/balogiamgia.jpg" alt="Balo giảm giá">
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>   
+
+    <br>
+
+    <!-- ===== DANH SÁCH SẢN PHẨM ===== -->
+    <div class="row">
+      <div class="column">
+
+        <!-- Search -->
+        <div class="search-bar">
+          <input type="text" [(ngModel)]="searchTerm" placeholder="Tìm kiếm balo..." />
+        </div>
+
+        <!-- Product List -->
+        <div class="leftcolumn" *ngFor="let product of products | filter:searchTerm">
+          <div class="card">
+
+            <img [src]="'http://localhost:3000/' + product.Image_Path"  alt="{{ product.Name }}" />
+
+            <br>
+
+            <h4><b>{{ product.Name }}</b></h4>
+
+            <h5><b>{{ product.Price }} vnđ</b></h5>
+
+            <div class="daban">
+              <a href="#" class="buttonban">
+                <b><i class="fa fa-fire"></i> &nbsp; Hàng Hot</b>
+              </a>
+            </div>
+
+            <div class="action-bar">
+              <a (click)="addToCart(product)">
+                <i class="fa fa-shopping-cart"></i>
+              </a>
+              <a (click)="detailProduct(product.Id)">
+                <i class="fa fa-eye"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <br>
+
+</body>
+</html>

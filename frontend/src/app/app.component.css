@@ -1,0 +1,130 @@
+/* General Toolbar Styling */
+mat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.content {
+  margin: 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+mat-menu {
+  min-width: 200px;
+}
+
+/* Navbar Styling */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Cart Button Styling */
+.cart-button {
+  position: relative;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 50px 10px 10px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+  transition: all 0.3s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-button:hover {
+  background-color: #f50057;
+}
+
+/* Dropdown Styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: linear-gradient(135deg, #ff6f91, #ff9671);
+  border-radius: 8px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  min-width: 200px;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+/* Logout Link Styling */
+.dropdown-menu a:last-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffdde1;
+  font-weight: bold;
+}
+
+.dropdown-menu a:last-child:hover {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff4b5c;
+}
+
+/* User Icon Styling */
+.user-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #f1f1f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.user-icon mat-icon {
+  font-size: 30px;
+  color: #1976d2;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
